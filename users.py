@@ -4,16 +4,30 @@ class User:
         self.last_name = last_name
         self.status = status
         self.type = type 
+        self.login_attempts = 0
             
     def describe_user(self):
-        print(f"{self.first_name.title()} {self.last_name.title()} is a {self.type} user and is {self.status}")
+        f = self.first_name.title()
+        l = self.last_name.title()
+        t = self.type
+        s = self.status
+        print(f"{f} {l} is a {t} user and is {s}")
     
     def greet_user(self):
         print(f"Hello {self.first_name.title()} {self.last_name.title()}")
 
+    def increment_login_attempts(self):
+        self.login_attempts +=1
+
+    def reset_login_attempts(self):
+        self.login_attempts = 0
+
 user = User('viktor', 'karlsson', 'online', 'admin')
 user2 = User('bob', 'burger', 'offline')
-user.describe_user()
-user2.describe_user()
-user.greet_user()
-user2.greet_user()
+
+print(user.login_attempts)
+for x in range(5):
+    user.increment_login_attempts()
+print(user.login_attempts)
+user.reset_login_attempts()
+print(user.login_attempts)
